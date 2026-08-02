@@ -3,6 +3,7 @@
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
+import { trackHousing } from '../lib/analytics';
 
 export default function FilterBar() {
   const router = useRouter();
@@ -16,7 +17,11 @@ export default function FilterBar() {
     const params = new URLSearchParams();
     if (area) params.set('area', area);
     if (price) params.set('price', price);
-    
+
+    trackHousing('room_search', {
+      search_area: area || null,
+      search_price_max: price ? Number(price) : null,
+    });
     router.push(`/rooms?${params.toString()}`);
   };
 

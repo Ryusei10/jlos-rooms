@@ -1,7 +1,8 @@
 // src/app/rooms/[public_slug]/page.tsx
 import { notFound } from 'next/navigation';
 import { getPropertyBySlug } from '../../../lib/api';
-import CtaButton from '../../../components/CtaButton';
+import PropertyCtas from '../../../components/PropertyCtas';
+import TrackPropertyView from '../../../components/TrackPropertyView';
 
 interface PageProps {
   params: Promise<{
@@ -24,7 +25,15 @@ export default async function PropertyDetailPage({ params }: PageProps) {
 
   return (
     <div className="bg-white min-h-screen pb-24 md:pb-12 text-gray-900 font-sans">
-      
+      <TrackPropertyView
+        propertyId={property.id}
+        propertySlug={property.public_slug}
+        listingId={property.jlos_listing_id}
+        area={property.area}
+        station={property.station}
+        rent={property.rent}
+      />
+
       {/* 疑似ヘッダー (JLOS Rooms ブランドロゴエリア) */}
       <header className="w-full border-b border-gray-200 py-4 px-6 flex items-center justify-between">
         <div className="text-xl font-extrabold tracking-tight text-gray-900">
@@ -95,8 +104,8 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         </div>
 
         {/* 上部 CTA */}
-        <div className="hidden md:block mb-12 w-full md:w-80">
-          <CtaButton propertyId={property.id} listingId={property.jlos_listing_id} slug={property.public_slug} />
+        <div className="hidden md:block mb-12 w-full md:w-96">
+          <PropertyCtas property={property} />
         </div>
 
         {/* 詳細情報セクション群 */}
@@ -191,14 +200,14 @@ export default async function PropertyDetailPage({ params }: PageProps) {
         </section>
 
         {/* 下部 CTA */}
-        <div className="hidden md:block mt-12 w-80">
-          <CtaButton propertyId={property.id} listingId={property.jlos_listing_id} slug={property.public_slug} />
+        <div className="hidden md:block mt-12 w-96">
+          <PropertyCtas property={property} />
         </div>
 
       </main>
 
       {/* スマホ用下部固定ボタン */}
-      <CtaButton propertyId={property.id} listingId={property.jlos_listing_id} slug={property.public_slug} fixedBottom={true} />
+      <PropertyCtas property={property} fixedBottom={true} />
     </div>
   );
 }

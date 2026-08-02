@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { trackHousing } from '../lib/analytics';
 
 export default function HeroSearch() {
   const [query, setQuery] = useState('');
@@ -10,6 +11,7 @@ export default function HeroSearch() {
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (!query.trim()) return;
+    trackHousing('room_search', { search_area: query.trim() });
     // エリア・駅・キーワードとして一覧ページに飛ばす
     router.push(`/rooms?area=${encodeURIComponent(query.trim())}`);
   };
