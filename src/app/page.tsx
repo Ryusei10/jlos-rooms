@@ -1,5 +1,6 @@
 // src/app/page.tsx
 import Link from 'next/link';
+import Image from 'next/image';
 import { getFeaturedProperties } from '../lib/api';
 import PropertyCard from '../components/PropertyCard';
 import HeroSearch from '../components/HeroSearch';
@@ -35,15 +36,18 @@ export default async function HomePage() {
       {/* 2. Hero Section */}
       <section className="relative h-[650px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img 
-            src="https://images.unsplash.com/photo-1503174971373-b1f69850bbd4?auto=format&fit=crop&w=1600&q=80" 
-            alt="Hero Background" className="w-full h-full object-cover" 
+          {/* 画像が見つからない場合のエラーを防ぐため next/image を使用 */}
+          <Image 
+            src="/images/hero-bg.jpg" 
+            alt="Find Your Home in Japan"
+            fill
+            className="object-cover"
+            priority
           />
           <div className="absolute inset-0 bg-black/40"></div>
         </div>
         
-        <div className="relative z-10 w-full flex flex-col items-center text-center">
+        <div className="relative z-10 w-full flex flex-col items-center text-center px-4">
           <h1 className="text-5xl md:text-7xl font-black text-white mb-6 tracking-tighter drop-shadow-lg text-balance">
             Find Your Home in Japan.
           </h1>
@@ -102,7 +106,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. Trust Layer & Flow (修正箇所) */}
+      {/* 5. Trust Layer & Flow */}
       <section className="max-w-7xl mx-auto px-6 py-24 border-b border-gray-100">
         <div className="text-center max-w-3xl mx-auto mb-20">
           <h2 className="text-4xl font-black tracking-tight text-gray-900 mb-6 text-balance">Simple, Fast, Transparent.</h2>
